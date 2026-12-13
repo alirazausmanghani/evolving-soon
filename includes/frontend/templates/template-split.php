@@ -228,7 +228,7 @@ body{font-family:var(--body-font);display:flex;min-height:100vh}
 .evso-social svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 /* Footer */
 footer{
-  position:absolute;bottom:1.5rem;left:0;right:0;
+  position:absolute;bottom:1.5rem;left:0;width:50%;
   text-align:center;
   font-size:.75rem;color:#94a3b8;
   z-index:3;
@@ -238,6 +238,7 @@ footer{
   body{flex-direction:column}
   .evso-left{flex:none;padding:3rem 1.75rem 2rem;order:2}
   .evso-right{flex:0 0 260px;order:1}
+  footer{position:static;width:100%;padding:1rem 1.75rem 1.5rem;order:3;background:#fff}
 }
 </style>
 <?php if ( $custom_css ) : ?>

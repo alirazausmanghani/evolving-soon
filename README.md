@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.7.1-6366f1?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.7.2-6366f1?style=for-the-badge">
   <img alt="WordPress" src="https://img.shields.io/badge/WordPress-6.0%2B-0ea5e9?style=for-the-badge">
   <img alt="PHP" src="https://img.shields.io/badge/PHP-8.0%2B-7c3aed?style=for-the-badge">
   <img alt="License" src="https://img.shields.io/badge/license-GPL%20v2%2B-10b981?style=for-the-badge">
@@ -203,6 +203,7 @@ Every option lives in one admin screen with 9 tabs. The ninth, **Templates**, is
 
 ## 📝 Changelog
 
+- **1.7.2**: fixed the General tab toggle and Contact icon; Agency social icons and Split Screen footer layout fixed.
 - **1.7.1**: new Developer Workshop template; plugin renamed to Evolving Soon.
 - **1.7.0**: version numbering reset; author and website details updated.
 

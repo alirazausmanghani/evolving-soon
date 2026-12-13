@@ -4,7 +4,7 @@ Tags: maintenance mode, under construction, coming soon, maintenance page, 503
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,12 @@ Yes. Place a PHP file at `your-theme/evso-templates/template-{name}.php`. The Re
 
 == Changelog ==
 
+= 1.7.2 =
+* Fixed the invisible Maintenance Mode toggle on the General tab.
+* Fixed the Contact tab icon.
+* Agency template: social icons no longer stretch across the page.
+* Split Screen template: footer text now stays under the content panel.
+
 = 1.7.1 =
 * New template: Developer Workshop (animated illustration, uses system fonts, supports logo, countdown, button, contact and social links).
 
@@ -123,6 +129,9 @@ Yes. Place a PHP file at `your-theme/evso-templates/template-{name}.php`. The Re
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.7.2 =
+Bug fixes for the admin toggle and two templates.
 
 = 1.7.1 =
 Adds the Developer Workshop template.

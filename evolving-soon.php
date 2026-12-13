@@ -3,7 +3,7 @@
  * Plugin Name:       Evolving Soon
  * Plugin URI:        https://evolvelayers.com/
  * Description:       Premium maintenance & under construction mode plugin with modern design, advanced features, and zero WordPress footprints.
- * Version:           1.7.1
+ * Version:           1.7.2
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Ali Raza Usman
@@ -31,7 +31,7 @@ if ( version_compare( PHP_VERSION, '8.0.0', '<' ) ) {
 	return;
 }
 
-define( 'EVSO_VERSION',         '1.7.1' );
+define( 'EVSO_VERSION',         '1.7.2' );
 define( 'EVSO_PLUGIN_FILE',     __FILE__ );
 define( 'EVSO_PLUGIN_DIR',      plugin_dir_path( __FILE__ ) );
 define( 'EVSO_PLUGIN_URL',      plugin_dir_url( __FILE__ ) );

@@ -339,13 +339,13 @@ footer{
     <?php endif; ?>
 
     <?php if ( $socials ) : ?>
-    <nav class="evso-social" aria-label="Social media">
+    <div class="evso-social" role="navigation" aria-label="Social media">
       <?php foreach ( $socials as $data ) : ?>
       <a href="<?php echo esc_url( $data['url'] ); ?>" aria-label="<?php echo esc_attr( $data['label'] ); ?>" rel="noopener noreferrer" target="_blank">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?php echo esc_attr( $data['path'] ); ?>"/></svg>
       </a>
       <?php endforeach; ?>
-    </nav>
+    </div>
     <?php endif; ?>
   </div>
 </main>
