@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolving Soon — Plugin Features</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Page wrapper ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 0 60px rgba(0,0,0,.08);
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+    padding: 70px 60px 60px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(99,102,241,.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(139,92,246,.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(99,102,241,.25);
+    border: 1px solid rgba(99,102,241,.5);
+    color: #a5b4fc;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover h1 span { color: #818cf8; }
+  .cover p {
+    font-size: 15px;
+    color: rgba(255,255,255,.7);
+    max-width: 520px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta {
+    margin-top: 40px;
+    display: flex;
+    gap: 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta-item { }
+  .cover-meta-item .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 4px;
+  }
+  .cover-meta-item .value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e7ff;
+  }
+
+  /* ── Sections ── */
+  .section {
+    padding: 50px 60px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 13.5px;
+    color: #64748b;
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* ── Feature grid ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .feature-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color .2s;
+  }
+  .feature-card-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .feature-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .feature-card p {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  /* ── Template showcase ── */
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .template-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .template-thumb {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .t-minimal  { background: linear-gradient(135deg, #f8fafc, #e2e8f0); }
+  .t-split    { background: linear-gradient(135deg, #eff6ff, #dbeafe); }
+  .t-corporate{ background: linear-gradient(135deg, #f0fdf4, #dcfce7); }
+  .t-dark     { background: linear-gradient(135deg, #0f172a, #1e293b); }
+  .t-agency   { background: linear-gradient(135deg, #fff7ed, #fed7aa); }
+  .t-workshop { background: linear-gradient(135deg, #fffbf3, #ffccaa); }
+  .t-tech     { background: linear-gradient(135deg, #000810, #001a0d); }
+  .template-info {
+    padding: 12px 14px;
+    background: #fff;
+  }
+  .template-info h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 3px;
+  }
+  .template-info p {
+    font-size: 11px;
+    color: #94a3b8;
+  }
+
+  /* ── Comparison table ── */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .comparison-table th {
+    background: #0f172a;
+    color: #fff;
+    padding: 13px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .comparison-table th:first-child { border-radius: 8px 0 0 0; }
+  .comparison-table th:last-child  { border-radius: 0 8px 0 0; }
+  .comparison-table th.highlight { background: #6366f1; }
+  .comparison-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #374151;
+    vertical-align: middle;
+  }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:nth-child(even) td { background: #f8fafc; }
+  .comparison-table td.highlight { background: #eef2ff !important; font-weight: 500; color: #4338ca; }
+  .yes { color: #16a34a; font-weight: 700; font-size: 15px; }
+  .no  { color: #dc2626; font-weight: 700; font-size: 15px; }
+  .partial { color: #d97706; font-weight: 600; font-size: 12px; }
+
+  /* ── Highlight boxes ── */
+  .highlight-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 0;
+  }
+  .highlight-box {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 12px;
+    padding: 22px 20px;
+    color: #fff;
+    text-align: center;
+  }
+  .highlight-box .num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .highlight-box .lbl {
+    font-size: 12px;
+    opacity: .8;
+    font-weight: 500;
+  }
+
+  /* ── Bullet list ── */
+  .bullet-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.5;
+  }
+  .bullet-list li::before {
+    content: '✦';
+    color: #6366f1;
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── Differentiator cards ── */
+  .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .diff-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #6366f1;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 18px;
+  }
+  .diff-num {
+    width: 28px; height: 28px;
+    background: #6366f1;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .diff-content h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .diff-content p {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  /* ── Tech spec ── */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .spec-item {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .spec-item .icon { font-size: 22px; margin-bottom: 8px; }
+  .spec-item .name { font-size: 11px; opacity: .5; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .spec-item .val  { font-size: 13px; font-weight: 700; color: #818cf8; }
+
+  /* ── Footer ── */
+  .footer {
+    background: #0f172a;
+    padding: 30px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .footer-brand span { color: #818cf8; }
+  .footer-note {
+    font-size: 11px;
+    color: rgba(255,255,255,.35);
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; max-width: 100%; }
+    .section { break-inside: avoid; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .feature-card, .template-card, .highlight-box, .diff-item, .spec-item {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .comparison-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ COVER ══════════════════════════════════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover-badge">WordPress Plugin</div>
+    <h1>Evolving <span>Soon</span></h1>
+    <p>A premium maintenance &amp; under construction plugin with modern animated templates, zero WordPress footprint, and a powerful admin panel — built for professionals.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Version</div>
+        <div class="value">1.7.1</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Requires WordPress</div>
+        <div class="value">6.0+</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Requires PHP</div>
+        <div class="value">8.0+</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">License</div>
+        <div class="value">GPL v2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OVERVIEW NUMBERS ════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">At a Glance</div>
+    <div class="section-title">Everything You Need, Nothing You Don't</div>
+    <div class="section-desc">Built from the ground up with PHP 8.0, modern JavaScript, and a clean OOP architecture — no bloat, no page builders, no unnecessary dependencies.</div>
+    <div class="highlight-row">
+      <div class="highlight-box">
+        <div class="num">7</div>
+        <div class="lbl">Premium Templates</div>
+      </div>
+      <div class="highlight-box" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">
+        <div class="num">9</div>
+        <div class="lbl">Settings Tabs</div>
+      </div>
+      <div class="highlight-box" style="background:linear-gradient(135deg,#10b981,#059669)">
+        <div class="num">0</div>
+        <div class="lbl">WordPress Footprints</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CORE FEATURES ═══════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">Core Features</div>
+    <div class="section-title">Full-Featured Maintenance Mode</div>
+    <div class="section-desc">All the features a professional developer or agency needs to manage maintenance windows, communicate with visitors, and protect their site.</div>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-card-icon">⚡</div>
+        <h3>Instant Activation</h3>
+        <p>One click to enable maintenance mode. Visitors see your custom page immediately with the correct 503 Service Unavailable HTTP response.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">📅</div>
+        <h3>Scheduled Maintenance</h3>
+        <p>Set a start and end date/time for maintenance windows. The plugin activates and deactivates automatically — no manual intervention needed.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">⏱</div>
+        <h3>Countdown Timer</h3>
+        <p>Show visitors a live countdown to your launch date. Days, hours, minutes, and seconds — keeps visitors engaged and sets expectations.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">🎨</div>
+        <h3>Full Branding Control</h3>
+        <p>Upload your logo, set background image or video, choose overlay color and opacity, pick accent color, and select Google Fonts — all from the admin panel.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">📱</div>
+        <h3>Contact &amp; Social Links</h3>
+        <p>Display phone, WhatsApp, email, and address. Connect Facebook, Instagram, LinkedIn, TikTok, X/Twitter, and YouTube — all with custom SVG icons.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">🔒</div>
+        <h3>Access Control</h3>
+        <p>IP whitelist with full CIDR range support, role-based bypass, and URL exclusions. Keep your team working while visitors see the maintenance page.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">📤</div>
+        <h3>Import / Export Settings</h3>
+        <p>Export your complete configuration as a JSON file and import it on any other site. Perfect for agencies managing multiple client sites.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card-icon">💻</div>
+        <h3>Custom CSS &amp; JavaScript</h3>
+        <p>Inject custom CSS and JS directly into the maintenance page without touching template files. Full creative control for developers.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ TEMPLATES ═══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">Templates</div>
+    <div class="section-title">7 Premium, Production-Ready Designs</div>
+    <div class="section-desc">Every template is a fully standalone HTML page — no WordPress theme assets, no bloat. Each one is mobile-responsive and visually polished.</div>
+    <div class="template-grid">
+      <div class="template-card">
+        <div class="template-thumb t-minimal">🪟</div>
+        <div class="template-info">
+          <h4>Minimal</h4>
+          <p>Clean, centered layout. Timeless and distraction-free.</p>
+        </div>
+      </div>
+      <div class="template-card">
+        <div class="template-thumb t-split">◧</div>
+        <div class="template-info">
+          <h4>Split Screen</h4>
+          <p>Two-panel layout — image left, content right. Modern SaaS feel.</p>
+        </div>
+      </div>
+      <div class="template-card">
+        <div class="template-thumb t-corporate">🏢</div>
+        <div class="template-info">
+          <h4>Corporate</h4>
+          <p>Professional and authoritative. Ideal for business sites.</p>
+        </div>
+      </div>
+      <div class="template-card">
+        <div class="template-thumb t-dark">🌙</div>
+        <div class="template-info">
+          <h4>Dark Mode</h4>
+          <p>Sleek dark background with glowing accents. Developer-favorite.</p>
+        </div>
+      </div>
+      <div class="template-card">
+        <div class="template-thumb t-agency">✦</div>
+        <div class="template-info">
+          <h4>Agency</h4>
+          <p>Bold typography and vibrant colors. Perfect for creative studios.</p>
+        </div>
+      </div>
+      <div class="template-card">
+        <div class="template-thumb t-tech">⌨</div>
+        <div class="template-info">
+          <h4>Tech / Cyberpunk</h4>
+          <p>Animated Matrix rain, glitch effects, neon green. Unique &amp; memorable.</p>
+        </div>
+      </div>
+      <div class="template-card">
+        <div class="template-thumb t-workshop">☕</div>
+        <div class="template-info">
+          <h4>Developer Workshop</h4>
+          <p>Warm illustrated scene with an animated developer, pause button and optional keyboard sound. Follows your accent color.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SEO ══════════════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">SEO &amp; Search Engines</div>
+    <div class="section-title">Protect Your Rankings During Maintenance</div>
+    <div class="section-desc">Correct SEO handling is critical during maintenance. Evolving Soon does it properly — unlike most plugins that leave your site vulnerable to ranking loss.</div>
+    <ul class="bullet-list">
+      <li>503 Service Unavailable HTTP header (correct status for maintenance)</li>
+      <li>Retry-After header tells Google when to come back</li>
+      <li>X-Robots-Tag: noindex, nofollow header on every request</li>
+      <li>robots.txt Disallow: / to block all crawlers site-wide</li>
+      <li>Toggle search engine blocking on or off from admin panel</li>
+      <li>No meta tags injected into the page — headers do the work</li>
+      <li>Search engines understand temporary 503 vs. permanent 404</li>
+      <li>Rankings preserved when maintenance ends</li>
+    </ul>
+  </div>
+
+  <!-- ══ ADMIN PANEL ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">Admin Panel</div>
+    <div class="section-title">Modern SaaS-Quality Settings Interface</div>
+    <div class="section-desc">A completely custom admin page with 9 organized tabs, AJAX saving, toast notifications, and a live template preview grid. No ugly WordPress Settings API forms.</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">💾</div>
+        <h3>AJAX Save — No Page Reload</h3>
+        <p>Settings save instantly with a smooth toast notification. No disruptive page reloads, no lost scroll position.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🖼</div>
+        <h3>WordPress Media Library</h3>
+        <p>Upload logos and background images directly through the native WordPress media picker — no external upload required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🔔</div>
+        <h3>Maintenance Active Notice</h3>
+        <p>Red admin notice on the dashboard and a sticky footer banner on the frontend remind admins that maintenance mode is on.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">↩</div>
+        <h3>Reset to Defaults</h3>
+        <p>One-click reset to factory defaults. Useful for starting fresh or recovering from a misconfiguration.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ DIFFERENTIATORS ══════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">Why Choose This Plugin</div>
+    <div class="section-title">How It's Different from Existing Plugins</div>
+    <div class="section-desc">Most maintenance plugins were built years ago on legacy codebases. Here's what makes Evolving Soon stand out.</div>
+    <div class="diff-list">
+
+      <div class="diff-item">
+        <div class="diff-num">1</div>
+        <div class="diff-content">
+          <h4>Zero WordPress Footprints</h4>
+          <p>Most plugins call <code>wp_head()</code>, load your active theme's stylesheets, and inject WordPress classes into the maintenance page — leaking that your site runs WordPress and slowing load times. Every template here is a clean, standalone HTML document. Nothing is exposed.</p>
+        </div>
+      </div>
+
+      <div class="diff-item">
+        <div class="diff-num">2</div>
+        <div class="diff-content">
+          <h4>Animated, Living Templates — Not Static Images</h4>
+          <p>Competitors offer static HTML pages with a background image and centered text. The Tech/Cyberpunk template features a real-time Canvas Matrix rain animation, CSS glitch effects, a typewriter effect, and floating hex strings — all rendered in the browser. No video files, no GIFs.</p>
+        </div>
+      </div>
+
+      <div class="diff-item">
+        <div class="diff-num">3</div>
+        <div class="diff-content">
+          <h4>Correct SEO Handling with robots.txt Integration</h4>
+          <p>Plugins like WP Maintenance Mode inject a <code>&lt;meta name="robots"&gt;</code> tag — but meta tags only work if the crawler reads the HTML. This plugin sets the <code>X-Robots-Tag</code> HTTP header AND modifies <code>robots.txt</code> to block crawling at the protocol level, which is the correct approach.</p>
+        </div>
+      </div>
+
+      <div class="diff-item">
+        <div class="diff-num">4</div>
+        <div class="diff-content">
+          <h4>CIDR IP Whitelist (Not Just Exact IPs)</h4>
+          <p>Most plugins only support exact IP matching (e.g., <code>192.168.1.5</code>). This plugin supports CIDR notation (e.g., <code>192.168.1.0/24</code>), allowing you to whitelist an entire office network or ISP range with a single entry.</p>
+        </div>
+      </div>
+
+      <div class="diff-item">
+        <div class="diff-num">5</div>
+        <div class="diff-content">
+          <h4>PHP 8.0+ Modern Codebase — No Legacy Baggage</h4>
+          <p>Plugins like "WP Maintenance Mode" and "Coming Soon Page" ship PHP 5.x-era code with global variables, no namespaces, and no type safety. This plugin uses PHP 8.0 strict types, namespaces, typed properties, and a PSR-style OOP architecture — built to last.</p>
+        </div>
+      </div>
+
+      <div class="diff-item">
+        <div class="diff-num">6</div>
+        <div class="diff-content">
+          <h4>No Page Builder Bloat</h4>
+          <p>SeedProd — the most popular maintenance plugin — is a full page builder that loads megabytes of JavaScript and requires drag-and-drop for every change. Evolving Soon loads one settings page and handles everything through clean form controls. Fast, focused, and professional.</p>
+        </div>
+      </div>
+
+      <div class="diff-item">
+        <div class="diff-num">7</div>
+        <div class="diff-content">
+          <h4>Import/Export for Agency Workflows</h4>
+          <p>Agencies manage dozens of client sites. The one-click JSON export/import means you configure once and deploy everywhere in seconds — no re-entering settings site by site. No other free maintenance plugin offers this.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ COMPARISON TABLE ════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">Comparison</div>
+    <div class="section-title">Feature Comparison vs. Popular Alternatives</div>
+    <div class="section-desc">How Evolving Soon stacks up against the most widely-used free maintenance plugins.</div>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="highlight">Evolving Soon</th>
+          <th>SeedProd</th>
+          <th>WP Maint. Mode</th>
+          <th>Colorlib</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Number of templates (free)</td>
+          <td class="highlight">7 Premium</td>
+          <td>1 (basic)</td>
+          <td>3 (basic)</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Animated / interactive templates</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>Zero WordPress footprint</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>Correct 503 + Retry-After headers</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="partial">Paid only</span></td>
+          <td><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>robots.txt integration</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>X-Robots-Tag HTTP header</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>CIDR IP whitelist</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="partial">Paid only</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>Scheduled maintenance</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="partial">Paid only</span></td>
+          <td><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>Countdown timer</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="partial">Paid only</span></td>
+          <td><span class="yes">✔</span></td>
+          <td><span class="yes">✔</span></td>
+        </tr>
+        <tr>
+          <td>Import / Export settings</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>Custom CSS &amp; JS injection</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="partial">Paid only</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>AJAX settings (no page reload)</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>PHP 8.0+ / OOP / Namespaced</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+        <tr>
+          <td>WhatsApp contact support</td>
+          <td class="highlight"><span class="yes">✔</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+          <td><span class="no">✘</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ TECH SPECS ═══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-label">Technical Specifications</div>
+    <div class="section-title">Built for the Modern Web</div>
+    <div class="section-desc">Engineered with today's best practices — no compromise on code quality, security, or performance.</div>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <div class="icon">🐘</div>
+        <div class="name">PHP</div>
+        <div class="val">8.0+</div>
+      </div>
+      <div class="spec-item">
+        <div class="icon">🔷</div>
+        <div class="name">WordPress</div>
+        <div class="val">6.0+</div>
+      </div>
+      <div class="spec-item">
+        <div class="icon">🏗</div>
+        <div class="name">Architecture</div>
+        <div class="val">OOP / PSR</div>
+      </div>
+      <div class="spec-item">
+        <div class="icon">🔐</div>
+        <div class="name">Strict Types</div>
+        <div class="val">Enabled</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <ul class="bullet-list">
+        <li>Singleton pattern for core Plugin class</li>
+        <li>SPL autoloader — no Composer dependency</li>
+        <li>Namespaced under <code>EvolvingSoon\</code></li>
+        <li>Nonce-protected AJAX endpoints</li>
+        <li>Capability checks on all admin actions</li>
+        <li>Input sanitization on every setting</li>
+        <li>Output escaping on all rendered values</li>
+        <li>No external API dependencies (Google Fonts optional)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ═══════════════════════════════════════════════════════════════ -->
+  <div class="footer">
+    <div class="footer-brand">Evolving <span>Soon</span></div>
+    <div class="footer-note">Version 1.7.1 &nbsp;·&nbsp; GPL v2 License &nbsp;·&nbsp; Requires PHP 8.0+ / WordPress 6.0+</div>
+  </div>
+
+</div>
+</body>
+</html>

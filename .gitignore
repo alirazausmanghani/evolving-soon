@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets and local config (never commit)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+auth.json
+
+# Databases and logs
+*.sqlite
+*.sqlite3
+*.log
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+
+# Dependencies and build output
+vendor/
+node_modules/
+public/hot
+public/build/
+bootstrap/cache/*.php
+*.zip

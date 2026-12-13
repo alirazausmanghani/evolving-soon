@@ -1,0 +1,117 @@
+# Copyright (C) 2024 Evolving Soon
+# This file is distributed under the same license as the Evolving Soon plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Evolving Soon 1.7.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/evolving-soon\n"
+"POT-Creation-Date: 2024-01-01T00:00:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
+"X-Domain: evolving-soon\n"
+
+msgid "Evolving Soon"
+msgstr ""
+
+msgid "Something amazing is coming"
+msgstr ""
+
+msgid "Our team is working hard to bring you something exceptional. Stay tuned."
+msgstr ""
+
+msgid "Settings saved successfully."
+msgstr ""
+
+msgid "Failed to save. Please try again."
+msgstr ""
+
+msgid "Reset all settings to defaults? This cannot be undone."
+msgstr ""
+
+msgid "Settings exported."
+msgstr ""
+
+msgid "Settings imported successfully."
+msgstr ""
+
+msgid "Invalid import file."
+msgstr ""
+
+msgid "Select Image"
+msgstr ""
+
+msgid "Use This Image"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "Maintenance Mode"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Branding"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Social"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "SEO"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Templates"
+msgstr ""
+
+msgid "Schedule"
+msgstr ""
+
+msgid "Save Changes"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Reset Defaults"
+msgstr ""
+
+msgid "Maintenance ON"
+msgstr ""
+
+msgid "Maintenance OFF"
+msgstr ""
+
+msgid "Evolving Soon Settings"
+msgstr ""
+
+msgid "Insufficient permissions."
+msgstr ""
+
+msgid "Unauthorized."
+msgstr ""
+
+msgid "Security check failed."
+msgstr ""
